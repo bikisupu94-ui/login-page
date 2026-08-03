@@ -1,83 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Halaman Login</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background-color: #f4f4f9;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-        }
-        .login-container {
-            background: #ffffff;
-            padding: 30px;
-            border-radius: 8px;
-            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-            width: 300px;
-        }
-        h2 {
-            text-align: center;
-            margin-bottom: 20px;
-            color: #333;
-        }
-        input[type="text"], input[type="password"] {
-            width: 100%;
-            padding: 10px;
-            margin: 10px 0;
-            border: 1px solid #ccc;
-            border-radius: 4px;
-            box-sizing: border-box;
-        }
-        button {
-            width: 100%;
-            padding: 10px;
-            background-color: #0070f3;
-            color: white;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            font-size: 16px;
-        }
-        button:hover {
-            background-color: #0051a8;
-        }
-        .error-msg {
-            color: red;
-            font-size: 14px;
-            text-align: center;
-            margin-top: 10px;
-            display: none;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login</title>
+  <style>
+    body { font-family: Arial; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f0f0f0; margin:0; }
+    .login-box { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1); width: 300px; }
+    input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; }
+    button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; border-radius: 5px; cursor: pointer; }
+  </style>
 </head>
 <body>
+  <div class="login-box">
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit">Masuk</button>
+    </form>
+    <p id="status"></p>
+  </div>
 
-<div class="login-container">
-    <h2>Form Login</h2>
-    <input type="text" id="username" placeholder="Username (admin)" required>
-    <input type="password" id="password" placeholder="Password (12345)" required>
-    <button onclick="prosesLogin()">Login</button>
-    <div id="error" class="error-msg">Username atau Password salah!</div>
-</div>
+  <script>
+    // GANTI LINK INI SETELAH RENDER JADI
+    const BACKEND_URL = "https://backend-login-xxxx.onrender.com/kirim";
 
-<script>
-    function prosesLogin() {
-        var user = document.getElementById("username").value;
-        var pass = document.getElementById("password").value;
-
-        if (user === "admin" && pass === "12345") {
-            alert("Login Berhasil!");
-        } else {
-            document.getElementById("error").style.display = "block";
-        }
-    }
-</script>
-
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const user = document.getElementById("username").value;
+      const pass = document.getElementById("password").value;
+      document.getElementById("status").innerText = "Mengirim...";
+      
+      fetch(BACKEND_URL, {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({username: user, password: pass})
+      })
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("status").innerText = "Berhasil login!";
+      })
+      .catch(err => {
+        document.getElementById("status").innerText = "Gagal kirim";
+      });
+    });
+  </script>
 </body>
 </html>
